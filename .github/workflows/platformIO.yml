@@ -1,16 +1,11 @@
 name: PlatformIO CI
 
-on: 
+on:
   push:
-    paths:
-      - "*.cpp"
-      - "*.h"
-      - platformio.ini
+    branches: [ main ]
+    paths-ignore: [ "**.md" ]
   pull_request:
-    paths:
-      - "*.cpp"
-      - "*.h"
-      - platformio.ini
+  workflow_dispatch:
 
 jobs:
   build:
