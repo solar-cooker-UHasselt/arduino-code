@@ -87,3 +87,7 @@ them.
 Written by Lowie Van Vyve, Kato Warson and Ruben Godde for the UHasselt solar cooker
 project. The sensors are read with the Adafruit, RTClib and SdFat libraries listed in
 [platformio.ini](platformio.ini).
+
+## License
+
+[GPL-3.0-or-later](LICENSE), copyright (C) 2023-2026 solar-cooker-UHasselt contributors.
