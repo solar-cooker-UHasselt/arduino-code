@@ -36,6 +36,8 @@ both branches. The Mega version stays available as the tag `mega-2560`
   first build takes a while.
 - [git](https://git-scm.com), to clone the repo
 - A USB cable for the board
+- Optional: [just](https://just.systems), for the short commands under
+  [Usage](#usage). Only on `main` for now. On Windows, run them in Git Bash.
 
 ### Clone
 
@@ -51,24 +53,27 @@ git switch dev
 
 ## Usage
 
-In VS Code, open the cloned folder (the one with `platformio.ini`). The PlatformIO icon
-on the left lists the project tasks per environment: under `main`, Build, Upload and
-Monitor.
+### In VS Code
 
-The same from the command line:
+Open the cloned folder (the one with `platformio.ini`). The PlatformIO icon on the left
+lists the project tasks per environment: under `main`, Build, Upload and Monitor.
+
+### On the command line
+
+| With just | With PlatformIO only | What it does |
+| --------- | -------------------- | ------------ |
+| `just build` | `pio run -e main` | build the full station, ends with SUCCESS |
+| `just upload` | `pio run -e main -t upload` | build and flash the board over USB |
+| `just monitor` | `pio device monitor` | show the serial output |
+| `just check` | `pio run` | build everything, as the CI does |
+
+### One sensor on its own
+
+Each component has its own environment (`AM2315C`, `anemometer`, `BME680`, `clock`, `GPS`,
+`LCD`, `microSD`, `Pt100`, `pyranometer`, `switch`). Add its name, for example:
 
 ```bash
-pio run -e main                 # build, ends with SUCCESS
-pio run -e main -t upload       # build and flash the board over USB
-pio device monitor              # serial output, at the monitor_speed in platformio.ini
-```
-
-To test one sensor on its own, each component has its own environment (`AM2315C`,
-`anemometer`, `BME680`, `clock`, `GPS`, `LCD`, `microSD`, `Pt100`, `pyranometer`,
-`switch`), for example:
-
-```bash
-pio run -e BME680 -t upload
+just upload BME680              # or: pio run -e BME680 -t upload
 ```
 
 The code and the wiring diagram for each are in
